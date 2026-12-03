@@ -161,15 +161,9 @@ The deterministic retrieval engine traverses audience → profile → event → 
 | `web/` | Responsive interactive dashboard |
 | `tests/` | Regression tests and optional LangGraph parity |
 
-## Verification
-
-![Historical local verification results](docs/graphics/verification.svg)
-
 
 ```bash
 python -m pytest -q
 python -m compileall -q audiencegraph
 node --check web/app.js
 ```
-
-15 tests passed and one native LangGraph parity test was skipped in the authoring environment. Live Adobe, model provider, Docker and browser E2E were not verified. See `docs/VERIFICATION.md` and `docs/OPERATIONS.md` for limitations. Dependency ranges are not a resolved lockfile. This is a production-oriented reference implementation, not a production-ready or privacy-certified platform.
