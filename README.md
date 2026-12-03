@@ -318,3 +318,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Measure path recall, exact count match, policy refusal and citation validity; set release thresholds before live trials.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Consent-aware Meta audience intelligence.** Reuse models.py, graph.py, workflow.py and store.py for temporal graph traversal and deterministic aggregate analytics. Add a read-only Marketing API importer and authorized first-party cohort mapping; Meta audience definitions are not member lists.
+
+All diagrams are independent proposed adaptations, not live Meta integrations, internal Meta architecture, official affiliation or measured outcomes. Verify API version, app review, permissions and platform terms before implementation.
+
+### 01. Ad set audience graph
+
+![AudienceGraphAI: Ad set audience graph](docs/graphics/meta-facebook/01-ad-set-audience-graph.svg)
+
+**Concept and step-by-step workflow:** Resolve an ad set and its audience definition; link permitted metadata to a separately authorized cohort mapping and conversion goal. Traverse the pinned graph for context.
+
+**Diagram reading guide:** Ad account → Campaign; Campaign → Ad set; Ad set → Audience definition; Audience definition → Approved cohort; Campaign → Conversion goal. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Extend typed graph contracts with Meta resource IDs and definition versions; use graph.py to traverse only approved edges.
+
+**Expected outputs, failure handling and validation:** Reject cross-account links and unknown cohort mapping; definition alone is not membership.
+
+### 02. Consent eligible overlap
+
+![AudienceGraphAI: Consent eligible overlap](docs/graphics/meta-facebook/02-consent-eligible-overlap.svg)
+
+**Concept and step-by-step workflow:** Intersect eligible membership sets at event and current time, compute intersection/union and suppress small cells and complements before returning aggregates.
+
+**Diagram reading guide:** Two approved cohorts → Event-time consent; Two approved cohorts → Current consent; Event-time consent → Intersect and suppress; Current consent → Intersect and suppress. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse temporal consent and exact overlap logic; ingest consent from first-party approved records, not Meta targeting settings.
+
+**Expected outputs, failure handling and validation:** Test revocation, zero union and missing permission; never derive intersection from reported reach.
+
+### 03. Affinity reasoning fan-in
+
+![AudienceGraphAI: Affinity reasoning fan-in](docs/graphics/meta-facebook/03-affinity-reasoning-fan-in.svg)
+
+**Concept and step-by-step workflow:** Run three existing specialists independently on the same graph revision; wait for all required typed results, recompute evidence, then synthesize.
+
+**Diagram reading guide:** Pinned snapshot → Product affinity; Pinned snapshot → Audience overlap; Pinned snapshot → Cross-sell hypothesis; Product affinity → Evidence replay; Audience overlap → Evidence replay; Cross-sell hypothesis → Evidence replay. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse workflow.py list-edge join and optional llm.py evidence ranking; add placement and ad-set context to evidence schema.
+
+**Expected outputs, failure handling and validation:** Slow or failed branch cannot produce complete answer; retry once or abstain.
+
+### 04. Meta insights import
+
+![AudienceGraphAI: Meta insights import](docs/graphics/meta-facebook/04-meta-insights-import.svg)
+
+**Concept and step-by-step workflow:** Read permitted campaign/ad-set aggregate reports, normalize account currency, attribution setting, dates and placement breakdowns. Stage and validate before committing.
+
+**Diagram reading guide:** Authorized ad account → Compatible insights fields → Normalize breakdowns → Validate snapshot → Atomic graph revision. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Add proposed Marketing API adapter alongside adobe.py; retain store.py revision checks and explicit cohort mappings.
+
+**Expected outputs, failure handling and validation:** Reject incompatible breakdowns, partial page and mixed currency; no access to member-level profiles.
+
+### 05. Placement affinity review
+
+![AudienceGraphAI: Placement affinity review](docs/graphics/meta-facebook/05-placement-affinity-review.svg)
+
+**Concept and step-by-step workflow:** Trace product affinity and permitted placement aggregates separately; compare reporting grain and review whether evidence supports a contextual hypothesis.
+
+**Diagram reading guide:** Audience hypothesis → Facebook Feed; Audience hypothesis → Instagram Reels; Audience hypothesis → Product category; Facebook Feed → Aggregate report; Instagram Reels → Aggregate report; Audience hypothesis → Consent evidence. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse affinity specialist, add placement metadata and source IDs; keep targeting activation disabled.
+
+**Expected outputs, failure handling and validation:** No inferred individual identity or guaranteed lift; unsupported placement association is marked unknown.
+
+### 06. Audience privacy threat model
+
+![AudienceGraphAI: Audience privacy threat model](docs/graphics/meta-facebook/06-audience-privacy-threat-model.svg)
+
+**Concept and step-by-step workflow:** Enforce purpose at query ingress, suppress small and complementary counts, limit repeated query patterns, and return only aggregate citations.
+
+**Diagram reading guide:** Independent evaluation dimensions: Small cells; Differencing queries; Stale consent; Cross-account edges; Sensitive inference; Evidence leakage. No measured values are implied.
+
+**How to adapt the current repository:** Reuse API/store isolation and graph consent checks; add aggregate privacy query budget and retention policy.
+
+**Expected outputs, failure handling and validation:** Test small-cell reconstruction attempts and unauthorized scope; fail closed.
+
+### 07. Synthetic affinity scenario
+
+![AudienceGraphAI: Synthetic affinity scenario](docs/graphics/meta-facebook/07-synthetic-affinity-scenario.svg)
+
+**Concept and step-by-step workflow:** Use fictional approved cohort and product events, locate related products, compute affinity counts, then produce a reviewable Facebook/Instagram campaign concept.
+
+**Diagram reading guide:** Outdoor product brief → Resolve cohort → Traverse product events → Validate aggregate evidence → Analyst hypothesis. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse demo.py synthetic graph and cross-sell specialist; add fictional ad-set metadata, never live targeting.
+
+**Expected outputs, failure handling and validation:** Return exact counts and source revision; no causal or conversion forecast claim.
+
+### 08. Audience graph validation
+
+![AudienceGraphAI: Audience graph validation](docs/graphics/meta-facebook/08-audience-graph-validation.svg)
+
+**Concept and step-by-step workflow:** Build synthetic fixtures for eligible membership and Meta report metadata; separate graph recall from arithmetic and privacy checks.
+
+**Diagram reading guide:** Independent evaluation dimensions: Typed edge integrity; Exact overlap; Temporal consent; Citation replay; Suppression; Adapter completeness. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing tests with mocked Marketing API pages and role/scope cases; compare native and local workflow.
+
+**Expected outputs, failure handling and validation:** Gate on exact count match and fail-closed privacy; no measured Meta benchmark.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
