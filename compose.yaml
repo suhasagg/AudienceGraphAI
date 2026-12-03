@@ -1,0 +1,16 @@
+services:
+  audiencegraph:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/audiencegraph.db
+      WORKFLOW_ENGINE: langgraph
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - graphdata:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  graphdata:

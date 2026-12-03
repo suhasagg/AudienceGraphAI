@@ -1,0 +1,82 @@
+{
+  "audience": "loyal",
+  "label": "Loyal customers",
+  "purpose": "analytics",
+  "as_of": "2026-01-01T00:00:00+00:00",
+  "eligible_count": 17,
+  "suppressed": false,
+  "minimum_cohort": 5,
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "affinities",
+      "claim": {
+        "entity": "camera",
+        "label": "Cameras",
+        "kind": "product",
+        "count": 17,
+        "share": 1.0,
+        "path": "audience <- MEMBER_OF - profile - PERFORMED -> event - ABOUT -> product"
+      }
+    },
+    {
+      "id": "E2",
+      "type": "affinities",
+      "claim": {
+        "entity": "lens",
+        "label": "Lenses",
+        "kind": "product",
+        "count": 9,
+        "share": 0.5294,
+        "path": "audience <- MEMBER_OF - profile - PERFORMED -> event - ABOUT -> product"
+      }
+    },
+    {
+      "id": "E3",
+      "type": "opportunities",
+      "claim": {
+        "source": "lens",
+        "target": "bag",
+        "label": "Camera bags",
+        "count": 9,
+        "path": "audience <- profile -> event -> product -> related product",
+        "hypothesis": "Explore related-product interest; not predicted conversion."
+      }
+    },
+    {
+      "id": "E4",
+      "type": "opportunities",
+      "claim": {
+        "source": "camera",
+        "target": "lens",
+        "label": "Lenses",
+        "count": 8,
+        "path": "audience <- profile -> event -> product -> related product",
+        "hypothesis": "Explore related-product interest; not predicted conversion."
+      }
+    },
+    {
+      "id": "E5",
+      "type": "overlap",
+      "claim": {
+        "suppressed": false,
+        "other": "intent",
+        "intersection": 10,
+        "union": 25,
+        "jaccard": 0.4,
+        "only_primary": 7,
+        "only_comparison": 8
+      }
+    }
+  ],
+  "overlap_suppressed": false,
+  "evaluation_passed": true,
+  "attempts": 1,
+  "summary": "17 purpose-eligible profiles; 5 aggregate graph findings. Associations do not establish causation.",
+  "activation_allowed": false,
+  "engine": "local",
+  "advisory": {
+    "mode": "deterministic",
+    "selected_evidence": []
+  }
+}

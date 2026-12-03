@@ -1,0 +1,2 @@
+-r requirements-local.txt
+langgraph>=0.6,<2
