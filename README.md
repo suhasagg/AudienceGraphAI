@@ -168,44 +168,86 @@ python -m compileall -q audiencegraph
 node --check web/app.js
 ```
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads audience intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Consent-aware aggregate GraphRAG; existing snapshot and affinity/overlap workflow. The following ten diagrams are independent design proposals, not claims of implemented Google connectors or measured performance. Conceptual data inputs: Google Ads segment metadata, GA4 aggregate events, BigQuery consented cohorts.
 
-Consent-eligible audience overlap and product affinity; aggregate recommendations only. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Cohort-aware retrieval
 
-## Google Ads engineering — detailed visual reference gallery
+![AudienceGraphAI: Cohort-aware retrieval](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight independent, conceptual diagrams extend the existing project to Google Ads use cases. They do not assert live connectors, production deployment, measured results, or Google affiliation.
+**What this graphic shows:** Audience resolution is lexical and ambiguous inputs require explicit selection. Proposed Google metadata joins use aggregate cohort keys, not user identifiers.
 
-### End-to-end reference architecture
+**Reading the diagram:** Read query → resolve audience → pin revision → traverse affinity → suppress small cohorts → cite evidence. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Typed audience graph
 
-### Typed advertising knowledge graph
+![AudienceGraphAI: Typed audience graph](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**What this graphic shows:** Audience-to-cohort membership, product affinity and campaign targeting are time-bounded. Consent must be valid at event time and review time; edges do not imply Google supplies member-level data.
 
-### Bounded multi-agent reasoning
+**Reading the diagram:** Audience · Cohort · Product · Campaign · Channel · Consent record. Links are conceptual associations; use the accompanying text for direction and semantics.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Affinity and overlap fan-out
 
-### Data ingestion and freshness
+![AudienceGraphAI: Affinity and overlap fan-out](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**What this graphic shows:** Specialists emit narrow typed outputs. Evaluation waits for all branches; replay checks counts and suppresses small or complementary cohorts.
 
-### Security and human approval
+**Reading the diagram:** Snapshot → affinity analyst / parallel alternative: overlap analyst / parallel alternative: cross-sell analyst → evidence replay → synthesize. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Temporal consent intersection
 
-### GraphRAG evaluation and SLO plan
+![AudienceGraphAI: Temporal consent intersection](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![GraphRAG evaluation and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**What this graphic shows:** Historical permission alone does not authorize present analysis. Denied or unknown consent excludes the relevant cohort from the proposed aggregate workflow.
 
-### Advertising decision walkthrough
+**Reading the diagram:** Event-time eligibility → current eligibility → intersect → minimum cohort → report. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Overlap matrix interpretation
 
-### Google Cloud deployment blueprint
+![AudienceGraphAI: Overlap matrix interpretation](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**What this graphic shows:** Compute overlap on permitted aggregate membership inputs. Shared segment definitions alone are not evidence of shared membership; small cells are suppressed.
+
+**Reading the diagram:** Eligible audience A · Eligible audience B · Shared eligible cohort · Suppressed cell · Distinct reach. Links are conceptual associations; use the accompanying text for direction and semantics.
+
+### 06. Evidence replay and abstention
+
+![AudienceGraphAI: Evidence replay and abstention](docs/graphics/google-ads/06-evaluation.svg)
+
+**What this graphic shows:** A deterministic evaluator recomputes the cited evidence and numeric overlap. Optional language model wording cannot override failed evidence checks.
+
+**Reading the diagram:** Evidence IDs → pinned revision → count replay → compare → retry once → abstain. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 07. Affinity decision example
+
+![AudienceGraphAI: Affinity decision example](docs/graphics/google-ads/07-use-case.svg)
+
+**What this graphic shows:** A synthetic retail example illustrates an audience-to-product path. It yields a hypothesis for human review, not a targeting action or estimated lift.
+
+**Reading the diagram:** High-intent cohort → product affinity → candidate campaign → consent filter → review. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 08. Google data mapping
+
+![AudienceGraphAI: Google data mapping](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**What this graphic shows:** The conceptual adapter separates campaign metadata from authorized aggregate outcomes. Verify reporting granularity and permitted use before building any live integration.
+
+**Reading the diagram:** Ads audience resource → approved metadata mapping → aggregate graph → GA4 outcomes → BigQuery evidence. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 09. Aggregate privacy threat model
+
+![AudienceGraphAI: Aggregate privacy threat model](docs/graphics/google-ads/09-domain-controls.svg)
+
+**What this graphic shows:** Reject unauthorized access and prevent membership inference through suppression and purpose restrictions. Audit only aggregate results and necessary provenance.
+
+**Reading the diagram:** Unscoped request · Small cohort · Stale consent · Cross-tenant edge · Evidence leakage. Links are conceptual associations; use the accompanying text for direction and semantics.
+
+### 10. Audience evaluation plan
+
+![AudienceGraphAI: Audience evaluation plan](docs/graphics/google-ads/10-domain-validation.svg)
+
+**What this graphic shows:** Measure retrieval path accuracy, aggregate count reproducibility and policy refusal behavior on synthetic fixtures. No performance benchmark is claimed.
+
+**Reading the diagram:** Labeled affinity paths → exact overlap fixtures → suppression tests → consent changes → regression gate. The flow represents proposed processing or decision dependencies, not external API execution.
