@@ -421,3 +421,83 @@ All diagrams are independent proposed adaptations, not live Meta integrations, i
 **Expected outputs, failure handling and validation:** Gate on exact count match and fail-closed privacy; no measured Meta benchmark.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Dynamics 365 Customer Insights and Microsoft Advertising audience evidence.** Reuse temporal typed graph, exact affinity/overlap analytics, consent checks, LangGraph workflow and snapshot store. Add authorized Customer Insights segment metadata and Advertising aggregate reporting separately; no member-level ad platform export.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Customer Insights audience knowledge graph
+
+![AudienceGraphAI: Customer Insights audience knowledge graph](docs/graphics/microsoft-azure/01-customer-insights-audience-knowledge-graph.svg)
+
+**Concept and step-by-step workflow:** Resolve segment definition and approved cohort mapping, pin version and traverse product/event edges to produce aggregate affinity. The segment reference does not expose membership by itself.
+
+**Diagram reading guide:** Dataverse segment → Approved cohort mapping; Approved cohort mapping → Product event; Product event → Product category; Product category → Affinity evidence. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend models.py and graph.py with source-qualified Dataverse segment and event IDs. Use store.py atomic snapshot import and independent first-party consent mapping.
+
+**Expected outputs, failure handling and validation:** Reject cross-business-unit references and unknown cohort mapping; verify aggregate counts against known fixtures.
+
+### 02. Advertising resource mapping
+
+![AudienceGraphAI: Advertising resource mapping](docs/graphics/microsoft-azure/02-advertising-resource-mapping.svg)
+
+**Concept and step-by-step workflow:** Read permitted campaign and audience association metadata, normalize account/time/currency and compatible aggregate metrics, map explicitly to segment definitions, then validate and commit.
+
+**Diagram reading guide:** Ad account → Campaign and ad group; Campaign and ad group → Audience association; Audience association → Reporting snapshot; Reporting snapshot → Graph revision. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add a separate read-only Microsoft Advertising Campaign Management/Reporting adapter beside adobe.py; preserve attribution and metric definitions.
+
+**Expected outputs, failure handling and validation:** Missing association is unknown; no inference of member identity or overlap from report totals.
+
+### 03. Temporal consent eligibility
+
+![AudienceGraphAI: Temporal consent eligibility](docs/graphics/microsoft-azure/03-temporal-consent-eligibility.svg)
+
+**Concept and step-by-step workflow:** Intersect historical and current permissions, derive eligible set and apply minimum cohort/complement suppression before any model sees counts.
+
+**Diagram reading guide:** Approved cohort → Historical purpose check; Approved cohort → Current permission check; Historical purpose check → Eligible intersection; Current permission check → Eligible intersection; Eligible intersection → Suppressed aggregate. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing graph.py temporal consent and set-based privacy checks; ingest authoritative first-party consent from approved Customer Insights/Dataverse sources only.
+
+**Expected outputs, failure handling and validation:** Test revocation, small cohort and differencing risk; deny on absent permission.
+
+### 04. Affinity and overlap specialist join
+
+![AudienceGraphAI: Affinity and overlap specialist join](docs/graphics/microsoft-azure/04-affinity-and-overlap-specialist-join.svg)
+
+**Concept and step-by-step workflow:** Dispatch specialists against identical revision, wait for all required outputs, replay exact counts and validate evidence before explanation.
+
+**Diagram reading guide:** Pinned audience snapshot → Affinity specialist; Pinned audience snapshot → Overlap specialist; Pinned audience snapshot → Cross-sell specialist; Affinity specialist → Deterministic evaluator; Overlap specialist → Deterministic evaluator; Cross-sell specialist → Deterministic evaluator. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse workflow.py fan-in and optional LLM evidence ranking; add explicit Microsoft segment and advertising resource references to evidence.
+
+**Expected outputs, failure handling and validation:** Slow branch and altered count trigger bounded retry/abstention; no invented statistics.
+
+### 05. Search campaign contextual proposal
+
+![AudienceGraphAI: Search campaign contextual proposal](docs/graphics/microsoft-azure/05-search-campaign-contextual-proposal.svg)
+
+**Concept and step-by-step workflow:** Compare approved aggregate affinity evidence with relevant campaign metadata, check overlap and privacy, then propose a contextual campaign hypothesis for analyst review.
+
+**Diagram reading guide:** Product affinity finding → Consent and overlap review; Ad group context → Consent and overlap review; Consent and overlap review → Cited hypothesis; Cited hypothesis → Analyst handoff. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse cross-sell specialist and deterministic counts; attach Microsoft Advertising ad-group references without audience activation or upload.
+
+**Expected outputs, failure handling and validation:** No observed uplift or inferred individual traits; require explicit source evidence for each hypothesis.
+
+### 06. Audience graph regression
+
+![AudienceGraphAI: Audience graph regression](docs/graphics/microsoft-azure/06-audience-graph-regression.svg)
+
+**Concept and step-by-step workflow:** Build known cohort fixtures and mocked Microsoft reports; evaluate path recall, arithmetic, privacy and import integrity independently.
+
+**Diagram reading guide:** Synthetic segment graph → Exact overlap check; Synthetic segment graph → Revocation check; Synthetic segment graph → Source mapping check; Exact overlap check → Evaluation report; Revocation check → Evaluation report; Source mapping check → Evaluation report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend current tests with business-unit scope, reporting lag and missing mapping; preserve Adobe, Google and Meta adapters/docs.
+
+**Expected outputs, failure handling and validation:** No real audience list, activation or measured Microsoft benchmark; release only after verified constraints.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
