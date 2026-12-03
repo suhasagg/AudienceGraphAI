@@ -581,3 +581,83 @@ Independent proposed adaptations; no live access, internal Amazon architecture, 
 **Expected outputs, failure handling and validation:** Require no unauthorized exports and exact fixture counts.
 
 References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming audience affinity and promotional-media evidence.** Reuse typed temporal graph, exact local cohort overlap, affinity specialists and consent controls. Netflix's published creative analytics provides inspiration, not access to member data.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Title affinity evidence graph
+
+![AudienceGraphAI: Title affinity evidence graph](docs/graphics/netflix/01-title-affinity-evidence-graph.svg)
+
+**Concept and step-by-step architecture:** Resolve a synthetic or explicitly authorized cohort, traverse title and genre edges and link approved aggregate asset observations. Distinguish title affinity from causal influence of artwork.
+
+**Diagram reading guide:** Fictional eligible cohort → Genre relationship; Fictional eligible cohort → Title relationship; Title relationship → Promotional asset; Genre relationship → Aggregate affinity evidence; Promotional asset → Aggregate affinity evidence. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend models.py and graph.py with title, genre, asset and source-qualified aggregate metrics; retain store.py revision checks and local consent semantics.
+
+**Expected outputs, failure handling and validation:** Test orphan title, expired source and suppressed group; no inference of Netflix viewer identities.
+
+### 02. Cohort overlap and suppression
+
+![AudienceGraphAI: Cohort overlap and suppression](docs/graphics/netflix/02-cohort-overlap-and-suppression.svg)
+
+**Concept and step-by-step architecture:** Intersect authorized local synthetic membership under both time-specific and current permissions; suppress small counts and complementary outputs. If only aggregate evidence exists, do not reconstruct membership.
+
+**Diagram reading guide:** Two cohort definitions → Historical consent; Two cohort definitions → Current consent; Historical consent → Eligible overlap; Current consent → Eligible overlap; Eligible overlap → Suppressed aggregate. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse graph.py exact set analytics only on eligible local records; add aggregate evidence contract for external counts and query privacy limits.
+
+**Expected outputs, failure handling and validation:** Test revocation, zero union and repeated differencing; unknown overlap remains unknown.
+
+### 03. Creative audience affinity fan-in
+
+![AudienceGraphAI: Creative audience affinity fan-in](docs/graphics/netflix/03-creative-audience-affinity-fan-in.svg)
+
+**Concept and step-by-step architecture:** Run independent specialists on one immutable source revision; replay arithmetic and require all evidence before rendering a recommendation hypothesis.
+
+**Diagram reading guide:** Pinned media graph → Genre affinity; Pinned media graph → Artwork affinity; Pinned media graph → Related title discovery; Genre affinity → Deterministic evidence review; Artwork affinity → Deterministic evidence review; Related title discovery → Deterministic evidence review. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse workflow.py native fan-out/fan-in and evaluator; extend source metadata with asset and title IDs, event windows and sample coverage.
+
+**Expected outputs, failure handling and validation:** Failed branch yields incomplete result; no fabricated engagement metric.
+
+### 04. Aggregate impressions import
+
+![AudienceGraphAI: Aggregate impressions import](docs/graphics/netflix/04-aggregate-impressions-import.svg)
+
+**Concept and step-by-step architecture:** Import permitted aggregate impressions and engagement events, normalize title/asset identifier and reporting window, verify denominators and stage complete revision.
+
+**Diagram reading guide:** Authorized synthetic report → Title and artwork mapping; Title and artwork mapping → Metric grain validation; Metric grain validation → Privacy threshold; Privacy threshold → Atomic graph revision. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Add a read-only fictional media report importer alongside existing provider adapters. Preserve impression eligibility and measurement definitions; avoid arbitrary joins.
+
+**Expected outputs, failure handling and validation:** Reject mixed denominators, partial files and sensitive breakdowns; no private Netflix API assumed.
+
+### 05. Content affinity hypothesis
+
+![AudienceGraphAI: Content affinity hypothesis](docs/graphics/netflix/05-content-affinity-hypothesis.svg)
+
+**Concept and step-by-step architecture:** Compare contextual title relationships with compatible asset aggregates, propose a creative test and preserve alternate explanations such as availability and position.
+
+**Diagram reading guide:** Related title evidence → Contextual mapping; Approved artwork aggregate → Contextual mapping; Contextual mapping → Cited research hypothesis; Cited research hypothesis → Analyst review. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse cross-sell specialist as related-content hypothesis generator with new typed media output; no automated viewer targeting.
+
+**Expected outputs, failure handling and validation:** No causal uplift from association; require controlled experiment for causal claims.
+
+### 06. Audience graph media validation
+
+![AudienceGraphAI: Audience graph media validation](docs/graphics/netflix/06-audience-graph-media-validation.svg)
+
+**Concept and step-by-step architecture:** Use synthetic title/genre/asset data and labeled local cohorts; independently assess traversal, exact arithmetic, privacy and citation integrity.
+
+**Diagram reading guide:** Fictional title graph → Known overlap fixture; Fictional title graph → Rights and consent tests; Known overlap fixture → Evidence replay; Rights and consent tests → Evidence replay; Evidence replay → Release report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend tests and demo.py with fictional entertainment catalog and denied access fixtures; compare native workflow and local execution.
+
+**Expected outputs, failure handling and validation:** No measured Netflix benchmark; require exact fixture arithmetic and zero denied-source output.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/scaling-muse-how-netflix-powers-data-driven-creative-insights-at-trillion-row-scale-aa9ad326fd77). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
