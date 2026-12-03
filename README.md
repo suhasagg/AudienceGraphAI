@@ -167,3 +167,9 @@ python -m pytest -q
 python -m compileall -q audiencegraph
 node --check web/app.js
 ```
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads audience intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Consent-eligible audience overlap and product affinity; aggregate recommendations only. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
