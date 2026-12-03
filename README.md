@@ -4,6 +4,12 @@
 
 Discover multi-hop relationships across audiences, pseudonymous profiles, behavioral events, products, campaigns and channels. Quantify consent-eligible overlap, produce evidence-grounded affinity and cross-sell hypotheses, and prevent activation by design. Independent portfolio project; not an Adobe product or endorsed integration.
 
+## Visual overview
+
+![AudienceGraph AI agentic GraphRAG architecture](docs/graphics/architecture.svg)
+
+![Typed audience knowledge graph and temporal consent records](docs/graphics/knowledge-graph.svg)
+
 ## Architecture
 
 ```mermaid
@@ -87,6 +93,16 @@ This is an aggregate schematic, not individual profile data. The synthetic snaps
 | Camera-to-lens opportunity | 8 |
 | Lens-to-bag opportunity | 9 |
 
+### Audience intelligence dashboard
+
+![Recorded audience metrics and overlap](docs/graphics/audience-overlap.svg)
+
+![Product affinity chart](docs/graphics/product-affinity.svg)
+
+![Graph-derived cross-sell hypotheses](docs/graphics/cross-sell.svg)
+
+The graphics visualize the recorded synthetic example; they are not live dashboard screenshots. The overlap diagram is schematic.
+
 These counts are derived from synthetic data and represent observed relationships, not conversion forecasts. Campaign evidence with a small complement is suppressed.
 
 ```bash
@@ -146,6 +162,9 @@ The deterministic retrieval engine traverses audience → profile → event → 
 | `tests/` | Regression tests and optional LangGraph parity |
 
 ## Verification
+
+![Historical local verification results](docs/graphics/verification.svg)
+
 
 ```bash
 python -m pytest -q
