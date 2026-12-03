@@ -501,3 +501,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No real audience list, activation or measured Microsoft benchmark; release only after verified constraints.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+Temporal audience graph and exact local overlap; AMC aggregate exports require a separate read-only adapter, not member-level ingestion.
+
+Independent proposed adaptations; no live access, internal Amazon architecture, production certification or measured outcomes. Confirm permissions, API version, data terms and marketplace before implementation.
+
+### 01. AMC clean-room ingestion
+
+![AudienceGraphAI: AMC clean-room ingestion](docs/graphics/amazon-aws/01-amc-clean-room-ingestion.svg)
+
+**Concept and step-by-step workflow:** Run reviewed query inside AMC; preserve suppression, query digest, marketplace and time grain.
+
+**Diagram reading guide:** Reviewed query → AMC clean room; AMC clean room → Permitted aggregate; Permitted aggregate → Validate grain; Validate grain → Snapshot. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Add aggregate result adapter before store.py atomic import; do not reuse exact local membership computation for AMC.
+
+**Expected outputs, failure handling and validation:** Reject suppressed cells, incomplete reports and incompatible account scope.
+
+### 02. ASIN affinity graph
+
+![AudienceGraphAI: ASIN affinity graph](docs/graphics/amazon-aws/02-asin-affinity-graph.svg)
+
+**Concept and step-by-step workflow:** Traverse mapped product and cohort summaries; distinguish association from individual purchase history.
+
+**Diagram reading guide:** Category → Approved cohort summary; Approved cohort summary → ASIN aggregate; Approved cohort summary → Campaign association; ASIN aggregate → Evidence path; Campaign association → Evidence path. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend models.py and graph.py with source-qualified ASIN, marketplace and aggregate cohort nodes.
+
+**Expected outputs, failure handling and validation:** Test missing mappings and duplicate ASINs; never infer membership.
+
+### 03. Privacy-safe overlap
+
+![AudienceGraphAI: Privacy-safe overlap](docs/graphics/amazon-aws/03-privacy-safe-overlap.svg)
+
+**Concept and step-by-step workflow:** Compute only permitted overlap inside clean room; retain suppression and prevent differencing.
+
+**Diagram reading guide:** Cohort definitions → Approved overlap query; Approved overlap query → Thresholded intersection; Thresholded intersection → Complement check; Complement check → Allowed output. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Adapt overlap specialist to aggregate evidence contract; keep local consent rules for authorized local data.
+
+**Expected outputs, failure handling and validation:** Unknown intersection stays unknown; test zero union and small cells.
+
+### 04. Audience specialists join
+
+![AudienceGraphAI: Audience specialists join](docs/graphics/amazon-aws/04-audience-specialists-join.svg)
+
+**Concept and step-by-step workflow:** Dispatch specialists on same snapshot and wait for required results; replay arithmetic before synthesis.
+
+**Diagram reading guide:** Pinned graph → Affinity; Pinned graph → Overlap; Pinned graph → Cross-sell; Affinity → Evaluator; Overlap → Evaluator; Cross-sell → Evaluator. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse workflow.py native fan-in; add source IDs and aggregate-versus-exact count type.
+
+**Expected outputs, failure handling and validation:** Late branch and stale revision trigger bounded retry or abstention.
+
+### 05. Retail cross-sell research
+
+![AudienceGraphAI: Retail cross-sell research](docs/graphics/amazon-aws/05-retail-cross-sell-research.svg)
+
+**Concept and step-by-step workflow:** Compare approved aggregate evidence with campaign context by explicit taxonomy mapping.
+
+**Diagram reading guide:** Category affinity → Compatible context; Sponsored Ads report → Compatible context; Compatible context → Cited hypothesis; Cited hypothesis → Analyst review. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse cross-sell specialist; add read-only Ads reporting and manual proposal, no activation.
+
+**Expected outputs, failure handling and validation:** No causal attribution or guaranteed uplift.
+
+### 06. Audience privacy validation
+
+![AudienceGraphAI: Audience privacy validation](docs/graphics/amazon-aws/06-audience-privacy-validation.svg)
+
+**Concept and step-by-step workflow:** Replay fictional outputs and assess arithmetic, path recall and privacy independently.
+
+**Diagram reading guide:** Synthetic outputs → Suppressed cells; Synthetic outputs → Known paths; Synthetic outputs → Tenant isolation; Suppressed cells → Release gate; Known paths → Release gate; Tenant isolation → Release gate. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend tests with mocked AMC outputs and query digests; no live credentials.
+
+**Expected outputs, failure handling and validation:** Require no unauthorized exports and exact fixture counts.
+
+References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
